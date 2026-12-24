@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solstice Horizon — Open-World Exploration</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="viewport"></canvas>
+
+    <!-- Top Compass Bar -->
+    <div id="compass-bar" class="hud-panel">
+      <div id="compass-track"></div>
+      <div id="compass-needle"></div>
+    </div>
+
+    <!-- Top-Left Mission & Quest Tracker -->
+    <aside id="quest-panel" class="hud-panel">
+      <div class="panel-kicker">SOLSTICE HORIZON</div>
+      <h1 id="quest-title">Restore the 4 Solstice Beacons</h1>
+      <div id="quest-progress-row">
+        <div id="quest-bar-bg"><div id="quest-bar-fill"></div></div>
+        <span id="quest-count">0 / 4</span>
+      </div>
+      <div id="active-objective">
+        <div class="obj-label">ACTIVE ROUTE</div>
+        <div id="obj-name">Solaris Lighthouse</div>
+        <div id="obj-meta">Follow the amber road south-west · <span id="obj-dist">165m</span></div>
+      </div>
+      <ul id="landmark-list"></ul>
+      <div id="relic-row">Sunstone Relics: <strong id="relic-count">0 / 6</strong></div>
+    </aside>
+
+    <!-- Top-Right Live Minimap -->
+    <aside id="minimap-panel" class="hud-panel">
+      <div class="minimap-header">
+        <span id="region-name">Amber Relay Valley</span>
+        <span class="key-pill">M Map</span>
+      </div>
+      <div class="minimap-wrap">
+        <canvas id="minimap-canvas" width="208" height="208"></canvas>
+      </div>
+      <div class="minimap-legend">
+        <span><i class="dot dot-route"></i>Route</span>
+        <span><i class="dot dot-beacon"></i>Beacon</span>
+        <span><i class="dot dot-rover"></i>Rover</span>
+      </div>
+    </aside>
+
+    <!-- Bottom-Center Action & Interaction Prompt -->
+    <div id="action-prompt" class="hud-panel hidden">
+      <span class="key-pill" id="prompt-key">E</span>
+      <span id="prompt-text">Ignite Solstice Beacon</span>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hud-panel hidden"></div>
+
+    <!-- Bottom-Left Traversal & Vehicle Status -->
+    <div id="status-panel" class="hud-panel">
+      <div class="mode-row">
+        <span id="mode-badge" class="mode-foot">ON FOOT</span>
+        <span id="speed-readout">0 km/h</span>
+      </div>
+      <div class="boost-wrap">
+        <span class="boost-label">STAMINA / BOOST</span>
+        <div class="boost-bg"><div id="boost-fill"></div></div>
+      </div>
+      <div class="controls-strip">
+        <span><b>WASD</b> Move</span>
+        <span><b>Drag</b> Camera</span>
+        <span><b>F</b> Rover</span>
+        <span><b>Space</b> Jump/Boost</span>
+        <span><b>E</b> Interact</span>
+        <span><b>M</b> World Map</span>
+      </div>
+    </div>
+
+    <!-- Full-Screen Interactive World Map Overlay -->
+    <section id="worldmap-overlay" class="hidden" aria-label="World Map">
+      <div class="worldmap-card">
+        <div class="worldmap-top">
+          <div>
+            <div class="panel-kicker">CARTOGRAPHY &amp; ROUTE PLANNER</div>
+            <h2>Solstice Archipelago — Click anywhere to set custom waypoint</h2>
+          </div>
+          <button id="close-map-btn" type="button">Close (M)</button>
+        </div>
+        <div class="worldmap-body">
+          <canvas id="worldmap-canvas" width="640" height="640"></canvas>
+          <div class="worldmap-side">
+            <h3>Landmarks &amp; Beacons</h3>
+            <ul id="worldmap-landmarks"></ul>
+            <div class="worldmap-tip">
+              Switch seamlessly between <b>On Foot</b> and your <b>Dune Rover (F)</b>. Follow amber roads for top rover speed or hike cliffs on foot to find Sunstone Relics.
+            </div>
+            <button id="clear-waypoint-btn" type="button">Clear Custom Waypoint</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Title / Start Overlay -->
+    <section id="title-overlay">
+      <div class="title-card">
+        <div class="panel-kicker">ORIGINAL OPEN-WORLD EXPEDITION</div>
+        <h1 class="title-logo">SOLSTICE HORIZON</h1>
+        <p class="title-sub">
+          Cross sunlit coastal cliffs, sunken aqueduct canyons, wind-swept highlands, and alpine peaks on foot or by dune rover. Follow the amber roads, restore all four Solstice Beacons, and uncover six hidden Sunstone Relics.
+        </p>
+        <div class="title-features">
+          <div><strong>On Foot &amp; Rover</strong><span>Press F anytime to board or exit your all-terrain buggy</span></div>
+          <div><strong>Living Horizon</strong><span>Five distinct 3D landmarks visible across the island</span></div>
+          <div><strong>Interactive Map</strong><span>Press M to chart custom routes &amp; track objectives</span></div>
+        </div>
+        <button id="start-btn" type="button">Begin Expedition</button>
+      </div>
+    </section>
+
+    <!-- Victory Banner -->
+    <section id="victory-overlay" class="hidden">
+      <div class="title-card">
+        <div class="panel-kicker">EXPEDITION COMPLETE</div>
+        <h1 class="title-logo">ALL BEACONS RESTORED</h1>
+        <p class="title-sub" id="victory-summary">
+          The Solstice Horizon shines across the archipelago. Continue exploring freely to collect any remaining Sunstone Relics!
+        </p>
+        <button id="continue-btn" type="button">Continue Exploring</button>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
