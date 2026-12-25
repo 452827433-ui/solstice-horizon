@@ -177,17 +177,17 @@ function applyShotPreset(shot) {
     cameraDist = 13.5;
     simTime = 3.2;
   } else if (shot === 'rover') {
-    // Dune Rover boosting along the clear amber road approaching Sunken Aqueduct & turquoise gorge
+    // Dune Rover boosting along the northern canyon road overlooking all 6 arches + waterfall
     inRover = true;
     quests.litBeacons.add('lighthouse');
     quests.collectedRelics.add('r1');
-    rover.x = 54; rover.z = 24;
+    rover.x = 69; rover.z = -10;
     rover.y = getTerrainHeight(rover.x, rover.z);
-    rover.yaw = 1.24;
+    rover.yaw = 0.56;
     rover.speed = 31;
     rover.boosting = true;
-    cameraYaw = 1.24;
-    cameraPitch = 0.23;
+    cameraYaw = 0.56;
+    cameraPitch = 0.20;
     cameraDist = 14.5;
     simTime = 6.4;
   } else if (shot === 'landmark') {

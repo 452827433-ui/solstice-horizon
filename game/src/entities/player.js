@@ -105,15 +105,19 @@ export class Player {
     mb.addBox(lLeg[0], lLeg[1], lLeg[2], 0.30, 1.05, 0.32, [0.22, 0.24, 0.30], yaw);
     mb.addBox(rLeg[0], rLeg[1], rLeg[2], 0.30, 1.05, 0.32, [0.22, 0.24, 0.30], yaw);
 
-    // Indigo courier tunic
+    // Indigo courier tunic & swinging arms
     const torso = offset(0, 1.55, 0);
-    mb.addBox(torso[0], torso[1], torso[2], 0.86, 1.12, 0.56, [0.18, 0.36, 0.58], yaw);
+    mb.addBox(torso[0], torso[1], torso[2], 0.86, 1.12, 0.56, [0.18, 0.38, 0.62], yaw);
+    const lArm = offset(-0.56, 1.50, -swing * 0.8);
+    const rArm = offset(0.56, 1.50, swing * 0.8);
+    mb.addBox(lArm[0], lArm[1], lArm[2], 0.24, 0.86, 0.26, [0.22, 0.42, 0.66], yaw);
+    mb.addBox(rArm[0], rArm[1], rArm[2], 0.24, 0.86, 0.26, [0.22, 0.42, 0.66], yaw);
 
     // Explorer backpack with glowing amber lantern
     const pack = offset(0, 1.62, -0.42);
-    mb.addBox(pack[0], pack[1], pack[2], 0.64, 0.82, 0.36, [0.54, 0.34, 0.19], yaw);
-    const lantern = offset(0, 1.35, -0.66);
-    mb.addBox(lantern[0], lantern[1], lantern[2], 0.26, 0.30, 0.26, [1.0, 0.82, 0.32], yaw, 0.95);
+    mb.addBox(pack[0], pack[1], pack[2], 0.66, 0.84, 0.38, [0.56, 0.36, 0.20], yaw);
+    const lantern = offset(0, 1.35, -0.68);
+    mb.addBox(lantern[0], lantern[1], lantern[2], 0.28, 0.32, 0.28, [1.0, 0.84, 0.34], yaw, 0.95);
 
     // Flowing crimson scarf trailing behind
     const scarfWave = Math.sin(timeSec * 6.5 + this.stride) * 0.18;

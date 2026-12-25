@@ -134,34 +134,40 @@ export function getRegionName(x, z) {
 export function getSurfaceColor(x, z, h, slope) {
   const roadDist = getRoadDistance(x, z);
   let col;
-  if (h < 0.2) {
-    col = [0.76, 0.70, 0.52]; // wet sand
-  } else if (h < 2.2) {
-    col = [0.89, 0.81, 0.61]; // sunlit beach
-  } else if (h > 31.0) {
-    col = [0.91, 0.93, 0.96]; // snow-dusted peak
-  } else if (h > 22.0) {
-    col = [0.52, 0.56, 0.44]; // alpine meadow
+  if (h < 0.35) {
+    // Crisp sunlit shoreline foam transition near sea level
+    const foam = smoothstep(-0.2, 0.25, h);
+    col = [lerp(0.84, 0.94, foam), lerp(0.92, 0.91, foam), lerp(0.92, 0.78, foam)];
+  } else if (h < 2.3) {
+    col = [0.92, 0.84, 0.63]; // warm golden beach sand
+  } else if (h > 30.5) {
+    col = [0.94, 0.96, 0.99]; // sunlit snow peak
+  } else if (h > 21.5) {
+    const tint = valueNoise(x * 0.06, z * 0.06);
+    col = [lerp(0.46, 0.58, tint), lerp(0.56, 0.62, tint), lerp(0.38, 0.44, tint)]; // alpine heather
   } else {
-    const tint = valueNoise(x * 0.05, z * 0.05);
+    const tint = valueNoise(x * 0.045, z * 0.045);
+    const warmPatch = valueNoise(x * 0.02 + 5.1, z * 0.02 - 3.4);
     col = [
-      lerp(0.28, 0.38, tint),
-      lerp(0.56, 0.66, tint),
-      lerp(0.26, 0.31, tint),
+      lerp(0.24, 0.44, tint * 0.6 + warmPatch * 0.4),
+      lerp(0.54, 0.69, tint),
+      lerp(0.23, 0.30, tint),
     ];
   }
 
-  // Steep cliffs turn warm sandstone ochre
-  if (slope > 0.30 && h > 1.2) {
-    const rockT = smoothstep(0.30, 0.55, slope);
-    const rock = h > 27 ? [0.56, 0.57, 0.61] : [0.68, 0.52, 0.39];
+  // Steep cliffs turn warm terraced sandstone ochre
+  if (slope > 0.28 && h > 1.2) {
+    const rockT = smoothstep(0.28, 0.54, slope);
+    const strata = 0.92 + 0.08 * Math.sin(h * 1.4);
+    const rock = h > 26 ? [0.58 * strata, 0.60 * strata, 0.65 * strata] : [0.74 * strata, 0.54 * strata, 0.39 * strata];
     col = [lerp(col[0], rock[0], rockT), lerp(col[1], rock[1], rockT), lerp(col[2], rock[2], rockT)];
   }
 
-  // Warm ochre amber roads baked directly into terrain
-  if (roadDist < 4.6 && h > 0.5) {
-    const rt = 1.0 - smoothstep(2.6, 4.6, roadDist);
-    const roadCol = [0.82, 0.65, 0.43];
+  // Warm ochre amber roads with crisp cobble edge baked into terrain
+  if (roadDist < 4.9 && h > 0.5) {
+    const rt = 1.0 - smoothstep(2.5, 4.9, roadDist);
+    const grain = 0.94 + 0.12 * valueNoise(x * 0.35, z * 0.35);
+    const roadCol = [0.86 * grain, 0.68 * grain, 0.45 * grain];
     col = [lerp(col[0], roadCol[0], rt), lerp(col[1], roadCol[1], rt), lerp(col[2], roadCol[2], rt)];
   }
 

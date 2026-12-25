@@ -79,15 +79,24 @@ export class Rover {
     const cy = Math.cos(yaw), sy = Math.sin(yaw);
     const toWorld = (lx, ly, lz) => [x + lx * cy + lz * sy, y + ly, z - lx * sy + lz * cy];
 
-    // Main amber body & lower chassis
+    // Main amber body, angled hood & roof lightbar
     const base = toWorld(0, 0.95, 0);
-    mb.addBox(base[0], base[1], base[2], 2.25, 0.72, 4.1, [0.92, 0.56, 0.18], yaw, 0, this.pitch);
+    mb.addBox(base[0], base[1], base[2], 2.25, 0.72, 4.15, [0.94, 0.56, 0.18], yaw, 0, this.pitch);
+    const stripe = toWorld(0, 1.34, 0.25);
+    mb.addBox(stripe[0], stripe[1], stripe[2], 0.55, 0.08, 3.6, [0.98, 0.92, 0.82], yaw, 0, this.pitch);
     const hood = toWorld(0, 1.25, 1.15);
-    mb.addBox(hood[0], hood[1], hood[2], 1.85, 0.42, 1.55, [0.96, 0.68, 0.24], yaw, 0, this.pitch);
+    mb.addBox(hood[0], hood[1], hood[2], 1.85, 0.42, 1.55, [0.98, 0.70, 0.24], yaw, 0, this.pitch);
+    // Windshield & spare rear tire
+    const glass = toWorld(0, 1.78, 0.65);
+    mb.addBox(glass[0], glass[1], glass[2], 1.72, 0.72, 0.12, [0.52, 0.82, 0.94], yaw, 0.25, this.pitch - 0.35);
+    const spare = toWorld(0, 1.48, -1.92);
+    mb.addBox(spare[0], spare[1], spare[2], 0.95, 0.95, 0.42, [0.16, 0.18, 0.22], yaw, 0, this.pitch);
 
-    // Cabin / roll-cage frame
+    // Cabin / roll-cage frame + roof lightbar
     const roof = toWorld(0, 2.28, -0.25);
     mb.addBox(roof[0], roof[1], roof[2], 1.85, 0.16, 1.9, [0.22, 0.26, 0.33], yaw, 0, this.pitch);
+    const lightbar = toWorld(0, 2.42, 0.58);
+    mb.addBox(lightbar[0], lightbar[1], lightbar[2], 1.35, 0.16, 0.18, [1.0, 0.94, 0.68], yaw, 0.92, this.pitch);
     for (const px of [-0.82, 0.82]) {
       for (const pz of [-1.05, 0.55]) {
         const post = toWorld(px, 1.75, pz);
